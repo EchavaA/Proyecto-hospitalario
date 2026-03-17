@@ -1,0 +1,99 @@
+MANUAL DE USUARIO - Hospital Demand Forecast V3
+
+BASEDEDATOS
+
+Instrucciones para agregar al manual de usuario:
+
+Instala PostgreSQL y accede a tu consola psql.
+Ejecuta el script SQL anterior para crear la base de datos y las tablas.
+Configura el archivo de conexión en el backend (postgres.py) con los datos de tu servidor PostgreSQL.
+El sistema se conectará automáticamente y almacenará los datos de ingesta, mapeo, auditoría y predicción.
+Uso con el sistema:
+
+Al cargar datos desde el frontend, se almacenan en la tabla hospital_data.
+El mapeo de columnas se guarda en column_mapping.
+Todas las acciones críticas quedan registradas en audit_log.
+No necesitas crear ni modificar tablas manualmente después de ejecutar el script; el sistema gestiona todo.
+
+-----------------------------------------------
+1. INTRODUCCIÓN
+-----------------------------------------------
+Este sistema permite la predicción de demanda hospitalaria, gestión de recursos, visualización científica y generación de reportes ejecutivos. Está diseñado para médicos y administradores, con seguridad basada en roles.
+
+-----------------------------------------------
+2. ACCESO Y ROLES DE USUARIO
+-----------------------------------------------
+- Médico: Acceso a predicción, dashboard, visualizaciones y reportes.
+- Administrador: Acceso completo, gestión de recursos, auditoría, configuración, reportes.
+
+
+Para iniciar sesión:
+1. El administrador debe registrar a los nuevos médicos en el sistema, asignando usuario, contraseña y rol.
+2. El administrador tiene acceso completo y puede crear, modificar o eliminar usuarios.
+3. Los médicos acceden con el usuario y contraseña que les asignó el administrador.
+
+Registro de usuarios (solo administrador):
+- Accede al sistema como administrador.
+- Ve a la sección de gestión de usuarios.
+- Ingresa los datos del nuevo médico (usuario, contraseña, rol).
+- El médico podrá iniciar sesión con sus credenciales.
+
+La autenticación y los roles se gestionan desde la tabla `users` en la base de datos PostgreSQL.
+
+-----------------------------------------------
+3. FLUJO DE USO
+-----------------------------------------------
+1. Ingesta de Datos
+   - Cargar archivo CSV/Excel desde la pestaña "Carga y Limpieza".
+   - Usar datos de ejemplo para pruebas rápidas.
+   - Mapear columnas del archivo a variables del modelo (ej: Patient_ID → id_paciente).
+
+2. Validación en Vivo
+   - Ver resumen automático: cantidad de registros y variables clínicas detectadas.
+   - Si faltan columnas críticas, el sistema muestra un mensaje de error elegante.
+
+3. Predicción de Demanda
+   - Ir a la pestaña "Predicción de Demanda".
+   - Pulsar el botón para ejecutar modelos ML (Prophet/LSTM/XGBoost).
+   - Ver resultados: ocupación proyectada, alertas, estancia media, riesgo de reingreso.
+
+4. Dashboard Interactivo
+   - Visualizar KPIs en tarjetas: ocupación, alertas, LoS, reingreso.
+   - Ver gráficos de series temporales y mapa de calor de urgencias.
+
+5. Simulador What-if
+   - Usar sliders para modificar variables (ej: reducir tiempo de alta).
+   - Recalcular KPIs en tiempo real.
+
+6. Gestión de Recursos
+   - Ver recomendaciones automáticas de staff según demanda.
+
+7. Reportes Ejecutivos
+   - Descargar reportes en PDF o Excel desde la pestaña de reportes.
+   - Los reportes incluyen insights principales y gráficos.
+
+8. Seguridad y Auditoría
+   - Acceso protegido por login JWT/OAuth2.
+   - Todas las acciones críticas quedan registradas en audit.log.
+   - Notificaciones automáticas por Slack/SMS cuando se superan umbrales críticos.
+
+-----------------------------------------------
+4. NAVEGACIÓN
+-----------------------------------------------
+- Carga y Limpieza: Calidad de datos, detección de outliers, mapeo de columnas.
+- Análisis Descriptivo: Gráficos por especialidad, edad, demografía.
+- Predicción de Demanda: Proyecciones futuras, métricas de error.
+- Gestión de Recursos: Recomendaciones de staff.
+- Reportes: Descarga de PDF/Excel.
+
+-----------------------------------------------
+5. REQUISITOS
+-----------------------------------------------
+- Navegador web moderno.
+- Acceso a backend FastAPI y frontend Reflex UI.
+- PostgreSQL y AWS S3 configurados para ingesta avanzada.
+
+-----------------------------------------------
+6. SOPORTE
+-----------------------------------------------
+Para dudas o problemas, contactar al administrador del sistema.
